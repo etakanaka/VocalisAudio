@@ -43,3 +43,7 @@ Vocalis Audio is the software brand and manufacturer. OpenAI does not sponsor, e
 ### Licence scope
 
 The existing root [LICENSE](LICENSE) contains GPL version 3. The current Vocalis Rider Live and Vocalis Voice project trees explicitly declare AGPL-3.0-or-later in their project notices. This update preserves those existing terms; clarification of the root licence's intended scope is pending maintainer review. Consult each component's notices and dependency licences before redistribution.
+
+## Linux CLAP engineering preview
+
+The seven active standalone CLAP projects, build instructions, version provenance and dependency notices are under [linux-clap](linux-clap/). The engineering preview is for Linux x86-64 CLAP hosts. Human listening acceptance remains pending. The historical Linux VST3 release remains available from [Releases](https://github.com/etakanaka/VocalisAudio/releases).

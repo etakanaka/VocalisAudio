@@ -1,0 +1,93 @@
+{
+  "Rider": {
+    "version": "1.0.1",
+    "authority_source_sha256": "4c9c513ceceabe638e3595830a3899f842fa1a7d0f0d3eafc73cf834f447a1c9",
+    "definitive_binary_sha256": "6ace168d61649e4eaf4611d5bc79d0854eea484eca36145c0752f32db701fc66",
+    "file": "Vocalis Rider Live.clap",
+    "JUCE_commit": "454fe891acc8204f99f4ef1e3a28c84b1a4da145",
+    "vendored_CLAP_wrapper_sha256": "59cd0092605a526dd6e9fe18e01b894ca274f0d6e4df927074d00af6537be554",
+    "build": "CMake/Ninja Release, Linux x86-64",
+    "release_tests_passed": 18,
+    "callback_tests_passed": 7200,
+    "source_package": "VOCALIS-v0.2.0-preview.20261204-Corresponding-Source.tar.gz",
+    "source_package_sha256": "0626c04bc78daee1c7bbaf057a06e444409f3f0b635e4789817249048383ee29"
+  },
+  "Voice": {
+    "version": "1.0.1",
+    "authority_source_sha256": "3d4ef29550d60e258c361b7d2ba9614b45ac40c98041eec120a84120a8f8bf00",
+    "definitive_binary_sha256": "db9bc0278843f446e1670e9c2319cf777487754af995a3c9e340fbf0945e5618",
+    "file": "Vocalis Voice.clap",
+    "JUCE_commit": "454fe891acc8204f99f4ef1e3a28c84b1a4da145",
+    "vendored_CLAP_wrapper_sha256": "807c6e0c75acc462f8472418ce217318686b5f6ed21d43c40f285ec79ee19d5e",
+    "build": "CMake/Ninja Release, Linux x86-64",
+    "release_tests_passed": 17,
+    "callback_tests_passed": 7200,
+    "source_package": "VOCALIS-v0.2.0-preview.20261204-Corresponding-Source.tar.gz",
+    "source_package_sha256": "0626c04bc78daee1c7bbaf057a06e444409f3f0b635e4789817249048383ee29"
+  },
+  "Clean": {
+    "version": "0.1.1",
+    "authority_source_sha256": "ebe47be97c9c72c7d22964b5c02827cee5c9f5a0cc583dd000e45c5d62bacc2d",
+    "definitive_binary_sha256": "0c725d301d036821c6cc1737417e5da4a7067e01ed6abd27459c77f27217174e",
+    "file": "Vocalis Clean.clap",
+    "JUCE_commit": "454fe891acc8204f99f4ef1e3a28c84b1a4da145",
+    "vendored_CLAP_wrapper_sha256": "72baec97843db64e83cecbab3ccbfecca8a71cc020fbc14dbd5a444571d2c61e",
+    "build": "CMake/Ninja Release, Linux x86-64",
+    "release_tests_passed": 9,
+    "callback_tests_passed": 7200,
+    "source_package": "VOCALIS-v0.2.0-preview.20261204-Corresponding-Source.tar.gz",
+    "source_package_sha256": "0626c04bc78daee1c7bbaf057a06e444409f3f0b635e4789817249048383ee29"
+  },
+  "Playlist": {
+    "version": "2.0.0",
+    "authority_source_sha256": "412902881c5138f505af1e3069adb0f427cc37592a8aad7e448e7dc0440278bf",
+    "definitive_binary_sha256": "9e0b4df87a87a2874606100a4494e5a24db50e5d729eb86927f83a105165b24e",
+    "file": "Vocalis Playlist.clap",
+    "JUCE_commit": "454fe891acc8204f99f4ef1e3a28c84b1a4da145",
+    "vendored_CLAP_wrapper_sha256": "807c6e0c75acc462f8472418ce217318686b5f6ed21d43c40f285ec79ee19d5e",
+    "build": "CMake/Ninja Release, Linux x86-64",
+    "release_tests_passed": 17,
+    "callback_tests_passed": 7200,
+    "source_package": "VOCALIS-v0.2.0-preview.20261204-Corresponding-Source.tar.gz",
+    "source_package_sha256": "0626c04bc78daee1c7bbaf057a06e444409f3f0b635e4789817249048383ee29"
+  },
+  "Click": {
+    "version": "0.1.1",
+    "authority_source_sha256": "0525c3298a62ab4f14d6fe0e8131d212f7ab22aa9934e6ec87846276a03dd0cc",
+    "definitive_binary_sha256": "f36563879e9f80e5ce685f391bc0925852b3f3180788a36c14ce1b206e6add2a",
+    "file": "Vocalis Click.clap",
+    "JUCE_commit": "454fe891acc8204f99f4ef1e3a28c84b1a4da145",
+    "vendored_CLAP_wrapper_sha256": "807c6e0c75acc462f8472418ce217318686b5f6ed21d43c40f285ec79ee19d5e",
+    "build": "CMake/Ninja Release, Linux x86-64",
+    "release_tests_passed": 5,
+    "callback_tests_passed": 7200,
+    "source_package": "VOCALIS-v0.2.0-preview.20261204-Corresponding-Source.tar.gz",
+    "source_package_sha256": "0626c04bc78daee1c7bbaf057a06e444409f3f0b635e4789817249048383ee29"
+  },
+  "Hum": {
+    "version": "0.1.1",
+    "authority_source_sha256": "c310321f2f8c841ea0dd42a1b440358ad51ea1512942f397d052bcd320bb8b47",
+    "definitive_binary_sha256": "e99ac4fcbdb7bf8f6b5e6d464ea2b686322fed7c709495bac30937f7bc06dbd8",
+    "file": "Vocalis Hum.clap",
+    "JUCE_commit": "454fe891acc8204f99f4ef1e3a28c84b1a4da145",
+    "vendored_CLAP_wrapper_sha256": "807c6e0c75acc462f8472418ce217318686b5f6ed21d43c40f285ec79ee19d5e",
+    "build": "CMake/Ninja Release, Linux x86-64",
+    "release_tests_passed": 7,
+    "callback_tests_passed": 7200,
+    "source_package": "VOCALIS-v0.2.0-preview.20261204-Corresponding-Source.tar.gz",
+    "source_package_sha256": "0626c04bc78daee1c7bbaf057a06e444409f3f0b635e4789817249048383ee29"
+  },
+  "Clip": {
+    "version": "0.1.1",
+    "authority_source_sha256": "0ff3651d77179a16ce440a34d264248fc43d0e7998ed8b5992dcaa2e75eb61f7",
+    "definitive_binary_sha256": "8ce9df6ef4fc9cfbe6c56f045d2a2211694ac6b73f7e243e4641fa983443ac1d",
+    "file": "Vocalis Clip.clap",
+    "JUCE_commit": "454fe891acc8204f99f4ef1e3a28c84b1a4da145",
+    "vendored_CLAP_wrapper_sha256": "3f6e0198fde5069a5d6904eb8f8982be8ac1409d4dbf1685f3ab38e4437c60ae",
+    "build": "CMake/Ninja Release, Linux x86-64",
+    "release_tests_passed": 7,
+    "callback_tests_passed": 7200,
+    "source_package": "VOCALIS-v0.2.0-preview.20261204-Corresponding-Source.tar.gz",
+    "source_package_sha256": "0626c04bc78daee1c7bbaf057a06e444409f3f0b635e4789817249048383ee29"
+  }
+}

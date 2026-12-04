@@ -1,0 +1,1 @@
+Generated exact snapshot of VocalisShared. Do not edit here. Update the authority and run tools/sync_branding.py. Font notices are in Fonts/LICENSE-DejaVu.txt. No other plugin or runtime shared library is needed.

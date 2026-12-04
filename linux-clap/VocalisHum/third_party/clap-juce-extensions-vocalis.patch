@@ -1,0 +1,207 @@
+--- a/src/wrapper/clap-juce-wrapper.cpp
++++ b/src/wrapper/clap-juce-wrapper.cpp
+@@ -1,3 +1,5 @@
++#include <thread>
++#include <chrono>
+ /*
+  * clap-juce-wrapper.cpp
+  *
+@@ -531,6 +533,9 @@
+ 
+     ~ClapJuceWrapper() override
+     {
++        stopGuiPump.store(true, std::memory_order_release);
++        if (guiPump.joinable()) guiPump.join();
++        guiDestroy();
+ #if JUCE_LINUX
+         if (_host.canUseTimerSupport())
+         {
+@@ -544,6 +549,11 @@
+ #endif
+     }
+ 
++    // SoundCraft has neither timer-support nor posix-fd-support. Request main-thread
++    // dispatch from a sleeping worker; never dispatch GUI events on this worker.
++    std::atomic<bool> stopGuiPump{false};
++    std::thread guiPump;
++
+     bool init() noexcept override
+     {
+ #if JUCE_LINUX
+@@ -551,6 +561,15 @@
+         {
+             _host.timerSupportRegister(1000 / 50, &idleTimer);
+         }
++#endif
++#if JUCE_LINUX
++        if (!_host.canUseTimerSupport() && !_host.canUsePosixFdSupport())
++            guiPump = std::thread([this] {
++                while (!stopGuiPump.load(std::memory_order_acquire)) {
++                    _host.requestCallback();
++                    std::this_thread::sleep_for(std::chrono::milliseconds(20));
++                }
++            });
+ #endif
+         defineAudioPorts();
+ 
+@@ -1550,6 +1569,10 @@
+ 
+     void onMainThread() noexcept override
+     {
++#if JUCE_LINUX
++        if (!_host.canUseTimerSupport() && !_host.canUsePosixFdSupport())
++            onTimer(CLAP_INVALID_ID);
++#endif
+ #if 0 // PARAM_LISTENERS_ON_MAIN_THREAD
+       // handle parameter change listener callbacks
+         juce::ScopedValueSetter<bool> suppressCallbacks{supressParameterChangeMessages, true};
+@@ -2052,14 +2075,23 @@
+     bool implementsGui() const noexcept override { return processor->hasEditor(); }
+     bool guiIsApiSupported(const char *api, bool isFloating) noexcept override
+     {
+-        if (isFloating)
+-            return false;
+-
+-        if (strcmp(api, CLAP_WINDOW_API_WIN32) == 0 || strcmp(api, CLAP_WINDOW_API_COCOA) == 0 ||
+-            strcmp(api, CLAP_WINDOW_API_X11) == 0)
+-            return true;
+-
+-        return false;
++#if JUCE_LINUX
++        juce::ignoreUnused(isFloating);
++        return api != nullptr && std::strcmp(api, CLAP_WINDOW_API_X11) == 0;
++#else
++        if (isFloating || api == nullptr) return false;
++        return std::strcmp(api, CLAP_WINDOW_API_WIN32) == 0 ||
++               std::strcmp(api, CLAP_WINDOW_API_COCOA) == 0;
++#endif
++    }
++
++    bool guiGetPreferredApi(const char **api, bool *floating) noexcept override
++    {
++#if JUCE_LINUX
++        *api = CLAP_WINDOW_API_X11; *floating = true; return true;
++#else
++        juce::ignoreUnused(api, floating); return false;
++#endif
+     }
+ 
+     struct EditorWrapperComponent : Component
+@@ -2072,6 +2104,12 @@
+         {
+             setOpaque(true);
+             setBroughtToFrontOnMouseClick(true);
++        }
++
++        void userTriedToCloseWindow() override
++        {
++            setVisible(false);
++            if (host.canUseGui()) host.guiClosed(false);
+         }
+ 
+         ~EditorWrapperComponent() override
+@@ -2226,15 +2264,14 @@
+     };
+     std::unique_ptr<EditorWrapperComponent> editorWrapper;
+ 
++    bool guiFloating{false};
+     bool guiParentAttached{false};
+     float guiScaleFactor = 1.0f;
+     bool guiCreate(const char *api, bool isFloating) noexcept override
+     {
+-        juce::ignoreUnused(api);
+-
+-        // Should never happen
+-        if (isFloating)
++        if (!guiIsApiSupported(api, isFloating) || editorWrapper != nullptr)
+             return false;
++        guiFloating = isFloating;
+ 
+         const juce::MessageManagerLock mmLock;
+ 
+@@ -2242,6 +2279,19 @@
+             editorWrapper = std::make_unique<EditorWrapperComponent>(_host, *this);
+ 
+         editorWrapper->createEditor(*processor);
++#if JUCE_LINUX
++        if (guiFloating && editorWrapper->editor != nullptr) {
++            editorWrapper->setName(JucePlugin_Name);
++            editorWrapper->addToDesktop(juce::ComponentPeer::windowHasTitleBar |
++                                       juce::ComponentPeer::windowHasCloseButton |
++                                       juce::ComponentPeer::windowIsResizable);
++            if (auto *peer = editorWrapper->getPeer()) {
++                peer->setCustomPlatformScaleFactor(1.0);
++                peer->setConstrainer(editorWrapper->editor->getConstrainer());
++                peer->setBounds(editorWrapper->getBounds(), false);
++            }
++        }
++#endif
+         return editorWrapper->editor != nullptr;
+     }
+ 
+@@ -2253,10 +2303,31 @@
+             editorWrapper.reset(nullptr);
+         }
+         guiParentAttached = false;
++        guiFloating = false;
++    }
++
++    bool guiHide() noexcept override
++    {
++        if (!editorWrapper) return false;
++        editorWrapper->setVisible(false);
++        return true;
++    }
++
++    void guiSuggestTitle(const char *title) noexcept override
++    {
++        if (editorWrapper && title) editorWrapper->setName(juce::String::fromUTF8(title));
++    }
++
++    // Transient parenting is not implemented; SoundCraft does not require it.
++    bool guiSetTransient(const clap_window *window) noexcept override
++    {
++        juce::ignoreUnused(window); return false;
+     }
+ 
+     bool guiSetParent(const clap_window *window) noexcept override
+     {
++        if (guiFloating || !editorWrapper || !window || !window->api ||
++            !guiIsApiSupported(window->api, false)) return false;
+         guiParentAttached = true;
+ #if JUCE_MAC
+         return guiCocoaAttach(window->cocoa);
+@@ -2277,6 +2348,12 @@
+ #if JUCE_MAC || JUCE_LINUX || JUCE_WINDOWS
+         if (editorWrapper != nullptr && editorWrapper->editor != nullptr)
+         {
++            if (guiFloating) {
++                editorWrapper->setVisible(true);
++                editorWrapper->toFront(true);
++                return true;
++            }
++            if (guiParentAttached) editorWrapper->setVisible(true);
+             return guiParentAttached;
+         }
+ #endif
+@@ -2290,8 +2367,20 @@
+         return true;
+     }
+ 
++    bool guiGetResizeHints(clap_gui_resize_hints_t *hints) noexcept override
++    {
++        if (!editorWrapper || !editorWrapper->editor || !hints) return false;
++        auto *c = editorWrapper->editor->getConstrainer();
++        hints->can_resize_horizontally = hints->can_resize_vertically = guiCanResize();
++        hints->preserve_aspect_ratio = c && c->getFixedAspectRatio() > 0;
++        hints->aspect_ratio_width = uint32_t(editorWrapper->editor->getWidth());
++        hints->aspect_ratio_height = uint32_t(editorWrapper->editor->getHeight());
++        return true;
++    }
++
+     bool guiSetScale(double scale) noexcept override
+     {
++        if (!std::isfinite(scale) || scale <= 0) return false;
+         if (scale > 50)
+         {
+             // this is almost definitely a units error
